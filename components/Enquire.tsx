@@ -250,6 +250,11 @@ export default function Enquire() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, page: window.location.pathname, trap }),
       });
+      if (res.status === 429) {
+        setStatus("idle");
+        setSendError(`You’ve sent a few briefs already. Please try again later, or email us at ${SITE_EMAIL}.`);
+        return;
+      }
       if (!res.ok) throw new Error(String(res.status));
       setStatus("done");
       try {
